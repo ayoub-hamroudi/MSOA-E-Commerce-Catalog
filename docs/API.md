@@ -31,7 +31,7 @@ Renvoie tous les résultats, sans enveloppe ni pagination. Aucun corps requis. S
 | sort | Seulement name ou price, valeurs sensibles à la casse |
 | direction | Seulement asc ou desc ; nécessite sort ; asc par défaut lorsque sort est fourni seul |
 
-minPrice doit être inférieur ou égal à maxPrice. Les filtres se combinent avec AND ; la recherche nom/description utilise un OR parenthésé. Tri name avec COLLATE NOCASE ; égalités départagées par ID croissant. SQLite limite la gestion de casse Unicode. Aucun filtre d'Inventory ou de stock.
+minPrice doit être inférieur ou égal à maxPrice. Les filtres se combinent avec AND ; la recherche nom/description utilise un OR parenthésé. Tri name avec LOWER(name) ; égalités départagées par ID croissant. Les comparaisons suivent PostgreSQL et sa locale. Aucun filtre d'Inventory ou de stock.
 
 Exemples :
 
@@ -71,7 +71,7 @@ Erreurs : 400 si ID non convertible ; 404 si absent. Aucune validation imposant 
 
 | Champ | Type Java / JSON | Entrée POST/PUT |
 |---|---|---|
-| id | Long / entier | Absent des DTO ; attribué par SQLite en POST, issu du chemin en PUT |
+| id | Long / entier | Absent des DTO ; attribué par PostgreSQL en POST, issu du chemin en PUT |
 | name | String / chaîne | Obligatoire, @NotBlank |
 | category | String / chaîne | Obligatoire, @NotBlank |
 | price | BigDecimal / nombre | Obligatoire, @NotNull, minimum inclusif zéro |
@@ -109,7 +109,7 @@ Succès : **201 Created**, avec les six champs. L'ID ci-dessous est illustratif,
 }
 ```
 
-SQLite génère l'ID ; INSERT ... RETURNING relit la ligne. Aucun en-tête Location n'est explicitement construit. Erreurs métier : 400 corps/validation invalide ; pas de 404 métier à la création. Erreurs de sécurité : 401/403.
+PostgreSQL génère l'ID ; INSERT ... RETURNING relit la ligne. Aucun en-tête Location n'est explicitement construit. Erreurs métier : 400 corps/validation invalide ; pas de 404 métier à la création. Erreurs de sécurité : 401/403.
 
 ## PUT /products/{id}
 
@@ -154,3 +154,7 @@ Aucun @ControllerAdvice ou format JSON d'erreur applicatif uniforme n'est décla
 HS256 obligatoire ; claim exp requis. Le claim role est textuel et ADMIN est insensible à la casse depuis l'étape 22.1 ; son nom est configurable. iss/aud ne sont vérifiés que si leurs variables sont renseignées.
 
 SecurityConfig autorise les origines exactes http://localhost:5173 et http://localhost:5174, les méthodes GET/POST/PUT/DELETE/OPTIONS et les en-têtes Authorization/Content-Type/Accept. Pré-vérifications valides sans token ; pas d'authentification par cookie. Voir [SECURITY.md](SECURITY.md) et [TESTING.md](TESTING.md).
+
+
+## Fournisseurs depuis2.1.0
+POST /supplier/products et PUT /supplier/products/{id} utilisent les mêmes DTO et six champs produit. Token opaque Auth, scope products:write, identité client_id et propriété requises. Succès201/200 ; validation400, absent404, inactive401, propriété/scope403, introspection indisponible503. Aucun DELETE fournisseur. Aucun changement des endpoints CRUD historiques.

@@ -52,7 +52,7 @@ class PostgresCatalogIntegrationTest {
     @DynamicPropertySource
     static void isolatedDatabase(DynamicPropertyRegistry r) {
         String url=System.getProperty("catalog.postgres.test.url");
-        if (url == null || !url.matches("jdbc:postgresql://[^?]+/catalog_db\\?currentSchema=c04_test_[a-z0-9_]+"))
+        if (url == null || !url.matches("jdbc:postgresql://[^?]+/catalog_cat01\\?currentSchema=c04_test_[a-z0-9_]+"))
             throw new IllegalStateException("An isolated c04_test_* schema is mandatory");
         r.add("spring.datasource.url", () -> url);
     }

@@ -40,7 +40,7 @@ class PostgresKafkaIntegrationTest {
 
     private String url() {
         String url=System.getProperty("catalog.kafka.postgres.test.url");
-        assertTrue(url.matches("jdbc:postgresql://[^?]+/catalog_db\\?currentSchema=c05_test_[a-z0-9_]+"),"Only an isolated C05 schema is allowed");
+        assertTrue(url.matches("jdbc:postgresql://[^?]+/catalog_cat01\\?currentSchema=c05_test_[a-z0-9_]+"),"Only an isolated C05 schema is allowed");
         return url;
     }
     private JdbcTemplate jdbc() {
