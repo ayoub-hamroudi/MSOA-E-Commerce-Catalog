@@ -25,5 +25,10 @@
     "Keycloak dev HTTP/H2 lab deployment; no public keys or private lab credentials embedded",
     "Kafka best effort without transactional Outbox",
     "LAB9 Kubernetes and security integrations are separate demonstrations; not a globally secured production deployment"
-  ]
+  ],
+  "publication_status": {
+    "github": "published",
+    "dockerhub": "pending: network TLS/connect timeouts, no final remote tag verified",
+    "checked_at": "2026-12-31T09:56:22.723114+01:00"
+  }
 }

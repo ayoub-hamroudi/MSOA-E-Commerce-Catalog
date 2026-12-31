@@ -1,5 +1,6 @@
 # Catalog Service — livraison 2.0.0
 
+**État de publication :** code GitHub publié ; publication du tag Docker Hub final en attente du rétablissement de l’accès HTTPS au registre. Ne pas considérer le tag indiqué ci-dessous comme disponible avant vérification du digest distant.
 Microservice personnel d'Ayoub HAMROUDI — MSOA, Master Big Data & Data Science.
 
 **Le code final est à la racine de ce dépôt** : `src/`, `pom.xml`, `Dockerfile` et `docker/`. Les anciens dossiers `catalog-service/` et `MSOA-E-com-Demo/` sont conservés pour préserver les travaux et l'historique ; ils ne sont ni le contexte applicatif actuel ni intégrés dans l'image finale. Ne pas démarrer l'ancienne copie imbriquée.
@@ -8,7 +9,7 @@ Java17, Spring Boot4.1.2, MVC, Spring JDBC, PostgreSQL17 et compatibilitéSQLite
 
 ## Image et construction
 
-Image publiée : `hamroudi/catalog-service:2.0.0`. Le tag historique1.0.0 est préservé. Le Dockerfile à la racine réalise un build multi-stage Java17 et exécute sousUID10001. Il n'intègre ni base historique ni secrets. Les certificats et credentials sont fournis à l'exécution, jamais dans l'image.
+Image de livraison prévue : `hamroudi/catalog-service:2.0.0`. Le tag historique1.0.0 est préservé. Le Dockerfile à la racine réalise un build multi-stage Java17 et exécute sousUID10001. Il n'intègre ni base historique ni secrets. Les certificats et credentials sont fournis à l'exécution, jamais dans l'image.
 
 Build reproductible : `docker build -t catalog-service:local .`.
 Build Maven local : sélectionner JDK17 puis `mvn -U clean package` ou utiliser le wrapper. Les tests de sécurité demandent une clé de test éphémère standardBase64 de64octets dans les deux variables `MSOA_JWT_SECRET` et `CATALOG_SECURITY_TEST_SECRET`. Ne jamais réutiliser la clé de production pour les tests. Les tests PostgreSQL/Kafka sont opt-in, voir les documents de test conservés.
