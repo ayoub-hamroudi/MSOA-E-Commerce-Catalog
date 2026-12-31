@@ -1,12 +1,11 @@
-name: lab8-catalog-c04
+name: catalog-postgresql-final
 services:
   catalog:
-    build:
-      context: ../..
-    image: catalog-service:lab8-c04-local
+    image: hamroudi/catalog-service:2.1.0
     environment:
-      SPRING_PROFILES_ACTIVE: postgresql
-      CATALOG_DATABASE_URL: jdbc:postgresql://lab8-catalog-postgres:5432/catalog_db?currentSchema=catalog
+      SPRING_PROFILES_ACTIVE: postgresql,supplier-oauth
+      CATALOG_DATABASE_URL: ${CATALOG_DATABASE_URL:?Private Catalog PostgreSQL JDBC
+        URL required}
       CATALOG_DATABASE_USER: catalog_app
       CATALOG_DATABASE_PASSWORD_FILE: /run/secrets/catalog_app_password
       MSOA_JWT_SECRET: ${MSOA_JWT_SECRET:?Provide the existing shared Base64 key externally}
@@ -15,20 +14,32 @@ services:
       CATALOG_KAFKA_MAX_BLOCK_MS: ${CATALOG_KAFKA_MAX_BLOCK_MS:-10000}
       CATALOG_KAFKA_REQUEST_TIMEOUT_MS: ${CATALOG_KAFKA_REQUEST_TIMEOUT_MS:-5000}
       CATALOG_KAFKA_DELIVERY_TIMEOUT_MS: ${CATALOG_KAFKA_DELIVERY_TIMEOUT_MS:-20000}
+      CATALOG_OAUTH_INTROSPECTION_URI: ${CATALOG_OAUTH_INTROSPECTION_URI:?Verified
+        Auth HTTPS URL required}
+      CATALOG_OAUTH_CLIENT_ID: catalog-resource-server
+      CATALOG_OAUTH_CLIENT_SECRET_FILE: /run/secrets/catalog_oauth_client_secret
+      CATALOG_OAUTH_CA_FILE: /run/secrets/catalog_oauth_ca
+      CATALOG_OAUTH_ALLOWED_CLIENTS: ${CATALOG_OAUTH_ALLOWED_CLIENTS:-supplier-client}
     ports:
-      - "127.0.0.1:${CATALOG_HTTP_PORT:-18082}:8082"
+    - 127.0.0.1:${CATALOG_HTTP_PORT:-18082}:8082
     secrets:
-      - catalog_app_password
+    - catalog_app_password
+    - catalog_oauth_client_secret
+    - catalog_oauth_ca
     networks:
-      - catalog_database
-      - catalog_kafka
+    - catalog_database
+    - catalog_kafka
 networks:
   catalog_database:
     external: true
-    name: lab8_catalog_db
+    name: ${CATALOG_DATABASE_NETWORK:?Private Catalog PostgreSQL network required}
   catalog_kafka:
     external: true
     name: ${CATALOG_KAFKA_NETWORK:?Provide the existing Kafka network}
 secrets:
   catalog_app_password:
     file: ${CATALOG_APP_PASSWORD_FILE:?Use the external C02 app password file}
+  catalog_oauth_client_secret:
+    file: ${CATALOG_OAUTH_CLIENT_SECRET_FILE:?Private RS credential file required}
+  catalog_oauth_ca:
+    file: ${CATALOG_OAUTH_CA_FILE:?Trusted CA required}

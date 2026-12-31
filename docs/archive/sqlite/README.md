@@ -1,0 +1,1 @@
+Historical SQLite DDL/seed, retained only as evidence. Not loaded by Maven, the entrypoint or Docker. Existing private databases and LAB volumes are preserved. PostgreSQL is the only active Catalog engine since 2.1.0.

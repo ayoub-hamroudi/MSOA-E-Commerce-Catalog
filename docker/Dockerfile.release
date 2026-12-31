@@ -1,0 +1,24 @@
+ARG RUNTIME_BASE=eclipse-temurin:17-jre-jammy@sha256:fd8fcfc0a08450cb9989b780d5c2d4e62d10d94bb7a0624e41d5431dc09fbaf9
+FROM ${RUNTIME_BASE} AS runtime-root
+RUN apt-get purge -y libsqlite3-0 && apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 catalog && useradd --uid 10001 --gid catalog --no-create-home --shell /usr/sbin/nologin catalog \
+    && mkdir -p /app/docker && chown -R catalog:catalog /app
+FROM scratch
+COPY --from=runtime-root / /
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=en_US.UTF-8
+WORKDIR /app
+COPY --chown=catalog:catalog catalog-service.jar /app/catalog-service.jar
+COPY --chown=catalog:catalog entrypoint.sh /app/docker/entrypoint.sh
+RUN sed -i 's/\r$//' /app/docker/entrypoint.sh && chmod 0555 /app/docker/entrypoint.sh
+ARG SOURCE_REVISION
+ARG JAR_SHA256
+LABEL org.opencontainers.image.source="https://github.com/ayoub-hamroudi/MSOA-E-Commerce-Catalog" \
+      org.opencontainers.image.revision="${SOURCE_REVISION}" \
+      org.opencontainers.image.version="2.1.0" \
+      com.msoa.catalog.jar-sha256="${JAR_SHA256}"
+ENV CATALOG_BIND_ADDRESS=0.0.0.0 CATALOG_PORT=8082
+USER 10001:10001
+EXPOSE 8082
+HEALTHCHECK --start-period=40s --interval=10s --timeout=3s --retries=6 CMD curl --fail --silent --show-error http://127.0.0.1:8082/products > /dev/null || exit 1
+ENTRYPOINT ["/app/docker/entrypoint.sh"]
+CMD ["java","-jar","/app/catalog-service.jar"]

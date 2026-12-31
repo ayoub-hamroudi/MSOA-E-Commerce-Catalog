@@ -32,16 +32,15 @@ class ProductServiceEventsTest {
         KafkaProductEventPublisher publisher = mock(KafkaProductEventPublisher.class);
         Path file = temporary.resolve("crud.db");
         List<ProductEvent> events = new ArrayList<>();
-        // Independent connection proves database visibility outside the transaction-bound connection.
-        doAnswer(invocation -> {
-            ProductEvent event = invocation.getArgument(0);
-            var observer = new JdbcTemplate(new DriverManagerDataSource("jdbc:sqlite:" + file.toAbsolutePath()));
-            assertEquals(event.eventType() == ProductEventType.ProductDeleted ? 0 : 1,
-                    observer.queryForObject("SELECT count(*) FROM products", Integer.class));
-            events.add(event);
-            return null;
-        }).when(publisher).publish(any());
         try (var test = new CatalogEventTestContext(file, publisher)) {
+            // Independent PostgreSQL connection proves visibility after commit.
+            doAnswer(invocation -> {
+                ProductEvent event=invocation.getArgument(0);
+                var observer=new JdbcTemplate(test.dataSource);
+                assertEquals(event.eventType()==ProductEventType.ProductDeleted?0:1,
+                    observer.queryForObject("SELECT count(*) FROM products",Integer.class));
+                events.add(event);return null;
+            }).when(publisher).publish(any());
             var created = test.service.createProduct(request());
             assertNotNull(created.id());
             assertEquals("", created.image());

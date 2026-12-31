@@ -43,8 +43,6 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
                         .requestMatchers(HttpMethod.GET, "/products", "/products/{id}").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/supplier/products").hasAuthority("SCOPE_catalog:products:create")
-                        .requestMatchers(HttpMethod.PUT, "/supplier/products/{id}").hasAuthority("SCOPE_catalog:products:update-own")
                         .requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/products/{id}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/products/{id}").hasRole("ADMIN")
@@ -71,15 +69,7 @@ public class SecurityConfig {
                         && "ADMIN".equalsIgnoreCase(role)
                         ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN")) : List.of();
             }
-            if (!"RS256".equals(jwt.getHeaders().get("alg"))
-                    || !(jwt.getClaims().get("supplier_id") instanceof String supplier)
-                    || supplier.isBlank() || supplier.length() > 128) return List.of();
-            Object scopes = jwt.getClaims().get("scope");
-            if (!(scopes instanceof String scope)) return List.of();
-            return java.util.Arrays.stream(scope.split(" "))
-                    .filter(value -> value.equals("catalog:products:create")
-                            || value.equals("catalog:products:update-own"))
-                    .distinct().<org.springframework.security.core.GrantedAuthority>map(value -> new SimpleGrantedAuthority("SCOPE_" + value)).toList();
+            return List.of();
         });
         return converter;
     }

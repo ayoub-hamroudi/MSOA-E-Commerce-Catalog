@@ -1,35 +1,18 @@
 package com.msoa.catalog.config;
-import com.nimbusds.jose.*;
-import com.nimbusds.jose.crypto.RSASSASigner;
-import com.nimbusds.jose.jwk.*;
-import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
-import com.nimbusds.jwt.*;
-import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.*;
-import org.springframework.security.oauth2.jwt.*;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.time.Instant;
-import java.util.Date;
+import org.junit.jupiter.api.Test;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.time.*;
+import java.util.*;
+import org.springframework.security.oauth2.server.resource.introspection.*;
 import static org.junit.jupiter.api.Assertions.*;
 class SupplierDecoderTest {
- static RSAKey key;static HttpServer server;static JwtDecoder decoder;
- @BeforeAll static void prepare() throws Exception {
-  key=new RSAKeyGenerator(2048).keyID("isolated-unit-jwk").generate();
-  server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-  byte[] jwks=new JWKSet(key.toPublicJWK()).toString().getBytes(StandardCharsets.UTF_8);
-  server.createContext("/jwks",r->{r.getResponseHeaders().set("Content-Type","application/json");r.sendResponseHeaders(200,jwks.length);r.getResponseBody().write(jwks);r.close();});server.start();
-  decoder=new SupplierOAuthConfig().supplierAwareJwtDecoder(t->{throw new BadJwtException("HS test key intentionally not configured");},"https://issuer.lab9","http://127.0.0.1:"+server.getAddress().getPort()+"/jwks","catalog-suppliers");
- }
- @AfterAll static void close(){if(server!=null)server.stop(0);}
- String token(String issuer,String audience,long exp,RSAKey signing) throws Exception {
-  var jwt=new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256).keyID(key.getKeyID()).build(),new JWTClaimsSet.Builder().issuer(issuer).subject("supplier-test").audience(audience).expirationTime(Date.from(Instant.now().plusSeconds(exp))).claim("supplier_id","a").build());
-  jwt.sign(new RSASSASigner(signing));return jwt.serialize();
- }
- @Test void correctlySignedAndBoundTokenAccepted() throws Exception {assertEquals("supplier-test",decoder.decode(token("https://issuer.lab9","catalog-suppliers",300,key)).getSubject());}
- @Test void otherIssuerRejected() throws Exception {var t=token("https://other.lab9","catalog-suppliers",300,key);assertThrows(JwtException.class,()->decoder.decode(t));}
- @Test void otherAudienceRejected() throws Exception {var t=token("https://issuer.lab9","other",300,key);assertThrows(JwtException.class,()->decoder.decode(t));}
- @Test void expiredSignedTokenRejected() throws Exception {var t=token("https://issuer.lab9","catalog-suppliers",-180,key);assertThrows(JwtException.class,()->decoder.decode(t));}
- @Test void wrongKeyRejected() throws Exception {var other=new RSAKeyGenerator(2048).generate();var t=token("https://issuer.lab9","catalog-suppliers",300,other);assertThrows(JwtException.class,()->decoder.decode(t));}
- @Test void unsignedTokenRejected() {assertThrows(JwtException.class,()->decoder.decode(new PlainJWT(new JWTClaimsSet.Builder().subject("untrusted").build()).serialize()));}
+ static Map<String,Object> active() {return new HashMap<>(Map.of("active",true,"client_id","supplier-client","scope","products:write","token_type","Bearer","exp",Instant.now().plusSeconds(300).getEpochSecond()));}
+ @Test void correctlyBoundOpaquePrincipalAccepted(){var provider=new org.springframework.security.oauth2.server.resource.authentication.OpaqueTokenAuthenticationProvider(token->SupplierTokenIntrospector.principal(active(),Set.of("supplier-client")));
+ assertEquals("supplier-client",provider.authenticate(new org.springframework.security.oauth2.server.resource.authentication.BearerTokenAuthenticationToken("fixture")).getName());}
+ @Test void unapprovedClientRejected(){assertThrows(BadOpaqueTokenException.class,()->SupplierTokenIntrospector.principal(active(),Set.of("other")));}
+ @Test void missingIdentityRejected(){var a=active();a.remove("client_id");assertThrows(BadOpaqueTokenException.class,()->SupplierTokenIntrospector.principal(a,Set.of("supplier-client")));}
+ @Test void expiredTokenRejected(){var a=active();a.put("exp",Instant.now().minusSeconds(1).getEpochSecond());assertThrows(BadOpaqueTokenException.class,()->SupplierTokenIntrospector.principal(a,Set.of("supplier-client")));}
+ @Test void inactiveTokenRejected(){var a=active();a.put("active",false);assertThrows(BadOpaqueTokenException.class,()->SupplierTokenIntrospector.principal(a,Set.of("supplier-client")));}
+ @Test void insecureEndpointRejected(){assertThrows(IllegalStateException.class,()->new SupplierTokenIntrospector(HttpClient.newHttpClient(),URI.create("http://localhost/introspect"),"catalog-resource-server","fixture",Duration.ofSeconds(1),Set.of("supplier-client")));}
 }
