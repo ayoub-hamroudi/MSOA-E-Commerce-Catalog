@@ -1,0 +1,28 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "catalog-postgres-r01",
+    "namespace": "lab9-catalog-ayoub",
+    "labels": {
+      "app.kubernetes.io/name": "catalog-postgres",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    }
+  },
+  "spec": {
+    "selector": {
+      "app.kubernetes.io/name": "catalog-postgres",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    },
+    "ports": [
+      {
+        "name": "postgres",
+        "port": 5432,
+        "targetPort": 5432
+      }
+    ],
+    "type": "ClusterIP"
+  }
+}

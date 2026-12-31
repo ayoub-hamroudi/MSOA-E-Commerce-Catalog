@@ -1,0 +1,12 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "name": "lab9-catalog-ayoub",
+    "labels": {
+      "app.kubernetes.io/name": "catalog",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "catalog-r01",
+    "namespace": "lab9-catalog-ayoub",
+    "labels": {
+      "app.kubernetes.io/name": "catalog",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    }
+  },
+  "spec": {
+    "type": "ClusterIP",
+    "selector": {
+      "app.kubernetes.io/name": "catalog",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    },
+    "ports": [
+      {
+        "name": "http",
+        "port": 8082,
+        "targetPort": "http"
+      }
+    ]
+  }
+}

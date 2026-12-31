@@ -1,0 +1,166 @@
+{
+  "historical_after": {
+    "lab7_spec_hash": "de23b585a2afa5caa932e5b33734e09575045f7fd749d55819a10bbee4e224a7",
+    "lab7_ready": {
+      "catalog-ayoub": 3,
+      "catalog-nginx": 1
+    },
+    "lab7_sqlite": "[{\"id\":1,\"name\":\"ThinkPad Laptop\",\"category\":\"Electronics\",\"price\":8499.0,\"image\":\"https://placehold.co/600x400?text=ThinkPad+Laptop\",\"description\":\"Business laptop\"},{\"id\":2,\"name\":\"Wireless Mouse\",\"category\":\"Accessories\",\"price\":199.0,\"image\":\"https://placehold.co/600x400?text=Wireless+Mouse\",\"description\":\"Wireless optical mouse\"},{\"id\":3,\"name\":\"Mechanical Keyboard\",\"category\":\"Accessories\",\"price\":599.0,\"image\":\"https://placehold.co/600x400?text=Mechanical+Keyboard\",\"description\":\"Mechanical keyboard\"},{\"id\":4,\"name\":\"USB-C Hub\",\"category\":\"Accessories\",\"price\":349.0,\"image\":\"https://placehold.co/600x400?text=USB-C+Hub\",\"description\":\"Multiport USB-C adapter\"},{\"id\":5,\"name\":\"27-inch Monitor\",\"category\":\"Electronics\",\"price\":2299.0,\"image\":\"https://placehold.co/600x400?text=27-inch+Monitor\",\"description\":\"Full HD display\"},{\"id\":6,\"name\":\"Laptop Backpack\",\"category\":\"Accessories\",\"price\":399.0,\"image\":\"https://placehold.co/600x400?text=Laptop+Backpack\",\"description\":\"Protective laptop backpack\"},{\"id\":7,\"name\":\"HP EliteBook 840\",\"category\":\"Electronics\",\"price\":8200.0,\"image\":\"https://placehold.co/600x400?text=HP+EliteBook\",\"description\":\"Business laptop with 16GB RAM\"},{\"id\":8,\"name\":\"K01 persisted across rollout\",\"category\":\"Lab7\",\"price\":42.25,\"image\":\"\",\"description\":\"K01 isolated Kubernetes validation\"},{\"id\":9,\"name\":\"K01 persisted across rollout\",\"category\":\"Lab7\",\"price\":42.25,\"image\":\"\",\"description\":\"K01 isolated Kubernetes validation\"},{\"id\":10,\"name\":\"K01 persisted across rollout\",\"category\":\"Lab7\",\"price\":42.25,\"image\":\"\",\"description\":\"K01 isolated Kubernetes validation\"}]\nok",
+    "lab8_pg": "BEGIN\n[{\"id\":1,\"name\":\"ThinkPad Laptop\",\"category\":\"Electronics\",\"price\":8499,\"image\":\"\",\"description\":\"Business laptop\"}, \n {\"id\":2,\"name\":\"Wireless Mouse\",\"category\":\"Accessories\",\"price\":199,\"image\":\"\",\"description\":\"Wireless optical mouse\"}, \n {\"id\":3,\"name\":\"Mechanical Keyboard\",\"category\":\"Accessories\",\"price\":599,\"image\":\"\",\"description\":\"Mechanical keyboard\"}, \n {\"id\":4,\"name\":\"USB-C Hub\",\"category\":\"Accessories\",\"price\":349,\"image\":\"\",\"description\":\"Multiport USB-C adapter\"}, \n {\"id\":5,\"name\":\"27-inch Monitor\",\"category\":\"Electronics\",\"price\":2299,\"image\":\"\",\"description\":\"Full HD display\"}, \n {\"id\":6,\"name\":\"Laptop Backpack\",\"category\":\"Accessories\",\"price\":399,\"image\":\"\",\"description\":\"Protective laptop backpack\"}]\n7|f\nCOMMIT",
+    "historic_offsets": "catalog-events:0:4"
+  },
+  "historical_identical": true,
+  "analytics105_unchanged": true,
+  "changed_catalog_baseline": [
+    "services/catalog-service/src/main/java/com/msoa/catalog/config/SecurityConfig.java"
+  ],
+  "load_pods": [],
+  "hpa": {
+    "spec": {
+      "maxReplicas": 6,
+      "metrics": [
+        {
+          "containerResource": {
+            "container": "catalog",
+            "name": "cpu",
+            "target": {
+              "averageUtilization": 70,
+              "type": "Utilization"
+            }
+          },
+          "type": "ContainerResource"
+        }
+      ],
+      "minReplicas": 1,
+      "scaleTargetRef": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "catalog-r01"
+      }
+    },
+    "current": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-30T15:22:28Z",
+        "message": "recommended size matches current size",
+        "reason": "ReadyForNewScale",
+        "status": "True",
+        "type": "AbleToScale"
+      },
+      {
+        "lastTransitionTime": "2026-12-30T15:22:28Z",
+        "message": "the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)",
+        "reason": "ValidMetricFound",
+        "status": "True",
+        "type": "ScalingActive"
+      },
+      {
+        "lastTransitionTime": "2026-12-30T15:22:28Z",
+        "message": "the desired count is within the acceptable range",
+        "reason": "DesiredWithinRange",
+        "status": "False",
+        "type": "ScalingLimited"
+      }
+    ]
+  },
+  "final_rows": [
+    {
+      "id": 1,
+      "name": "ThinkPad Laptop",
+      "category": "Electronics",
+      "price": 8499,
+      "image": "",
+      "description": "Business laptop"
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 199,
+      "image": "",
+      "description": "Wireless optical mouse"
+    },
+    {
+      "id": 3,
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 599,
+      "image": "",
+      "description": "Mechanical keyboard"
+    },
+    {
+      "id": 4,
+      "name": "USB-C Hub",
+      "category": "Accessories",
+      "price": 349,
+      "image": "",
+      "description": "Multiport USB-C adapter"
+    },
+    {
+      "id": 5,
+      "name": "27-inch Monitor",
+      "category": "Electronics",
+      "price": 2299,
+      "image": "",
+      "description": "Full HD display"
+    },
+    {
+      "id": 6,
+      "name": "Laptop Backpack",
+      "category": "Accessories",
+      "price": 399,
+      "image": "",
+      "description": "Protective laptop backpack"
+    }
+  ],
+  "ownership_count": "0",
+  "tls": {
+    "version": "TLSv1.3",
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "server_SAN": [
+      [
+        "DNS",
+        "catalog-service"
+      ],
+      [
+        "DNS",
+        "localhost"
+      ],
+      [
+        "IP Address",
+        "127.0.0.1"
+      ]
+    ]
+  },
+  "wrong_server_identity_rejected": true,
+  "kafka": {
+    "expected": 11,
+    "consumed": 11,
+    "unique_event_ids": 11,
+    "keys_and_snapshots": true,
+    "note": "Includes three ADMIN events from the interrupted first harness attempt, three ADMIN events on resume, five supplier/cleanup events. Denied and expired requests generated none."
+  },
+  "git_branch": "ayoub/lab9-catalog-resilience-security",
+  "fetch": 0,
+  "origin_main": "65c4877d3a2b47471a654dda5bf26d1844758e5b",
+  "merge_base": "6ba14bed09b21bcbeba882e31fc52d2d08d7513e",
+  "remote_changed_files": [
+    "compose.lab8.yaml",
+    "services/order-service/Dockerfile",
+    "services/order-service/app.py",
+    "services/order-service/migrate_to_postgres.py",
+    "services/order-service/requirements.txt",
+    "services/order-service/schema_pg.sql"
+  ],
+  "diff_check_exit": 0,
+  "known_secret_scan": {
+    "files_scanned": 90,
+    "matches": []
+  },
+  "runtime_ignored": true,
+  "docker_stats": "lab9-final-catalog 201MiB / 512MiB 0.16%\nlab9-keycloak 481.8MiB / 512MiB 0.36%\nlab9-final-postgres 34.14MiB / 256MiB 0.00%\ncatalog-lab8-final-55b07d70-catalog-service-1 185MiB / 512MiB 0.12%\ncatalog-lab8-final-55b07d70-catalog-postgres-1 45.23MiB / 256MiB 0.00%\nlab8-catalog-postgres 30.58MiB / 256MiB 4.73%\ncodegovernance_postgres 32.76MiB / 7.487GiB 0.00%\nmsoa-lab7-control-plane 1.797GiB / 7.487GiB 28.38%\nlab6-catalog-it-20131415-catalog-service-1 269.7MiB / 7.487GiB 0.16%\nlab6-catalog-it-20131415-catalog-registration-1 12.27MiB / 7.487GiB 0.00%\nlab6-catalog-it-20131415-gateway-1 62.9MiB / 7.487GiB 0.22%\nlab6-catalog-it-20131415-kafka-1 493.8MiB / 7.487GiB 2.45%\n"
+}

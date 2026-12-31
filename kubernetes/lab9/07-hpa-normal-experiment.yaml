@@ -1,0 +1,43 @@
+{
+  "apiVersion": "autoscaling/v2",
+  "kind": "HorizontalPodAutoscaler",
+  "metadata": {
+    "name": "catalog-r01",
+    "namespace": "lab9-catalog-ayoub",
+    "labels": {
+      "app.kubernetes.io/name": "catalog",
+      "app.kubernetes.io/instance": "ayoub-lab9-r01",
+      "app.kubernetes.io/managed-by": "lab9-catalog-r01"
+    },
+    "annotations": {
+      "msoa.local/experimental": "Normal-load observation only; downscale window60s, final config default300s"
+    }
+  },
+  "spec": {
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "catalog-r01"
+    },
+    "minReplicas": 1,
+    "maxReplicas": 6,
+    "metrics": [
+      {
+        "type": "ContainerResource",
+        "containerResource": {
+          "name": "cpu",
+          "container": "catalog",
+          "target": {
+            "type": "Utilization",
+            "averageUtilization": 70
+          }
+        }
+      }
+    ],
+    "behavior": {
+      "scaleDown": {
+        "stabilizationWindowSeconds": 60
+      }
+    }
+  }
+}

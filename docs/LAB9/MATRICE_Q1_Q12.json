@@ -1,0 +1,98 @@
+[
+  {
+    "question": "Q1",
+    "exigence": "HPA/VPA, calculs1et4",
+    "test": "Formule et comparaison194m",
+    "preuve": "R01/REPONSES_Q1_Q3.md",
+    "verdict": "PASS",
+    "reserve": "Théorie départ3 ; mesures distinctes"
+  },
+  {
+    "question": "Q2",
+    "exigence": "Manifests et chargeHTTP",
+    "test": "3→1,3→5,5→3→1",
+    "preuve": "R01/CSV et journal",
+    "verdict": "PASS",
+    "reserve": "11 erreurs ; fenêtre60s expérimentale"
+  },
+  {
+    "question": "Q3",
+    "exigence": "Observation et interprétation",
+    "test": "MetricsServer/HPA/CSV/graphiques",
+    "preuve": "R01/COMPARAISON_THEORIE_EXPERIENCE.md",
+    "verdict": "PASS",
+    "reserve": "ChauffeJVM, métriques décalées"
+  },
+  {
+    "question": "Q4",
+    "exigence": "Politique, claims et validationlocale",
+    "test": "8 vérificationsHTTP directes",
+    "preuve": "FINAL/RESULTATS_SECURITE.json",
+    "verdict": "PASS",
+    "reserve": "issuer/audiencelegacy optionnels"
+  },
+  {
+    "question": "Q5",
+    "exigence": "JWT émis après loginAuth",
+    "test": "ContratAuth relu, pas de loginréel",
+    "preuve": "FINAL/R02_JWT_Q4_Q7.md",
+    "verdict": "PARTIAL",
+    "reserve": "Auth collectif non actif/testé"
+  },
+  {
+    "question": "Q6",
+    "exigence": "Frontend/Gateway/tousservices",
+    "test": "ValidationCatalog et proxyisolé ; collectif non certifié",
+    "preuve": "FINAL/R02_JWT_Q4_Q7.md",
+    "verdict": "PARTIAL",
+    "reserve": "Frontend et partenaires horsrecette"
+  },
+  {
+    "question": "Q7",
+    "exigence": "401/403/succès",
+    "test": "JWT absent/invalide/expiré/USER/ADMIN",
+    "preuve": "FINAL/RESULTATS_SECURITE.json",
+    "verdict": "PASS",
+    "reserve": "Portée individuelleCatalog"
+  },
+  {
+    "question": "Q8",
+    "exigence": "Liens et certificats",
+    "test": "Gateway→Catalog, CA/SAN/EKU vérifiés",
+    "preuve": "FINAL/R03_MTLS_Q8_Q10.md",
+    "verdict": "PASS",
+    "reserve": "Identités collectives à coordonner"
+  },
+  {
+    "question": "Q9",
+    "exigence": "mTLS entre2services",
+    "test": "VraiGatewayproxy→vraiCatalog HTTPS",
+    "preuve": "FINAL/PREUVES_EXECUTION.json",
+    "verdict": "PASS",
+    "reserve": "Overlayisolé ; pas de déploiementcollectif"
+  },
+  {
+    "question": "Q10",
+    "exigence": "Client accepté/refusés",
+    "test": "200 approuvé, refusTLS absent/nonapprouvé",
+    "preuve": "FINAL/RESULTATS_SECURITE.json",
+    "verdict": "PASS",
+    "reserve": "Gateway500 sur les alertesTLS"
+  },
+  {
+    "question": "Q11",
+    "exigence": "TroisscénariosOAuth",
+    "test": "Rôles/ressources/scopes et restrictions",
+    "preuve": "FINAL/R04_OAUTH_Q11_Q12.md",
+    "verdict": "PASS",
+    "reserve": "Comptabilité/Stocks théoriques"
+  },
+  {
+    "question": "Q12",
+    "exigence": "Fluxfournisseurs et propriété",
+    "test": "ClientCredentialsKeycloak + SQL + testsréels",
+    "preuve": "FINAL/RESULTATS_SECURITE.json",
+    "verdict": "PASS",
+    "reserve": "HTTPKeycloaklocal ; pas de production"
+  }
+]

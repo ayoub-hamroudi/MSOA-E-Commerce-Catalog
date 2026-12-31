@@ -40,3 +40,18 @@ Thumbs.db
 
 # Archives locales
 MSOA-E-com-Demo/MSOA_TP_SQLite_6_Services_2026-11-05.zip
+
+# Standalone Catalog runtime and builds
+/target/
+/data/*.db*
+/data/*.sqlite*
+/runtime-data/
+*.log
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

@@ -1,0 +1,224 @@
+{
+  "public_count": 6,
+  "jwt": [
+    {
+      "test": "public direct Catalog no token",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "test": "no JWT",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "test": "invalid signature",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "test": "expired JWT",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "test": "USER role",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "ADMIN create",
+      "expected": 201,
+      "actual": 201,
+      "pass": true
+    },
+    {
+      "test": "ADMIN update price",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "test": "ADMIN delete",
+      "expected": 204,
+      "actual": 204,
+      "pass": true
+    }
+  ],
+  "mtls": [
+    {
+      "gateway_mode": "valid",
+      "status": 200,
+      "products": 6,
+      "response": null
+    },
+    {
+      "gateway_mode": "none",
+      "status": 500,
+      "products": null,
+      "response": "Internal Server Error"
+    },
+    {
+      "gateway_mode": "untrusted",
+      "status": 500,
+      "products": null,
+      "response": "Internal Server Error"
+    }
+  ],
+  "tls_direct": [
+    {
+      "mode": "none",
+      "rejected": true,
+      "error": "[SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2580)"
+    },
+    {
+      "mode": "untrusted",
+      "rejected": true,
+      "error": "[SSL: SSLV3_ALERT_CERTIFICATE_UNKNOWN] sslv3 alert certificate unknown (_ssl.c:2580)"
+    }
+  ],
+  "ownership_rows": "9|supplier-a\n10|supplier-b",
+  "oauth": [
+    {
+      "test": "supplier A create",
+      "expected": 201,
+      "actual": 201,
+      "pass": true
+    },
+    {
+      "test": "supplier B create",
+      "expected": 201,
+      "actual": 201,
+      "pass": true
+    },
+    {
+      "test": "supplier A updates own",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "test": "supplier A cannot edit B",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier B cannot edit A",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier cannot claim historic product",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier no scope cannot create",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier cannot delete",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier cannot use ADMIN create",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier cannot use ADMIN delete",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "test": "supplier malformed token",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "test": "OAuth altered payload",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "test": "ADMIN deletes A fixture",
+      "expected": 204,
+      "actual": 204,
+      "pass": true
+    },
+    {
+      "test": "ADMIN deletes B fixture",
+      "expected": 204,
+      "actual": 204,
+      "pass": true
+    }
+  ],
+  "final_rows": [
+    {
+      "id": 1,
+      "name": "ThinkPad Laptop",
+      "category": "Electronics",
+      "price": 8499,
+      "image": "",
+      "description": "Business laptop"
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 199,
+      "image": "",
+      "description": "Wireless optical mouse"
+    },
+    {
+      "id": 3,
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 599,
+      "image": "",
+      "description": "Mechanical keyboard"
+    },
+    {
+      "id": 4,
+      "name": "USB-C Hub",
+      "category": "Accessories",
+      "price": 349,
+      "image": "",
+      "description": "Multiport USB-C adapter"
+    },
+    {
+      "id": 5,
+      "name": "27-inch Monitor",
+      "category": "Electronics",
+      "price": 2299,
+      "image": "",
+      "description": "Full HD display"
+    },
+    {
+      "id": 6,
+      "name": "Laptop Backpack",
+      "category": "Accessories",
+      "price": 399,
+      "image": "",
+      "description": "Protective laptop backpack"
+    }
+  ],
+  "pg_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "pg_integrity": "6|6|t"
+}

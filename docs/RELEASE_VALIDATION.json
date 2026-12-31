@@ -1,0 +1,29 @@
+{
+  "release": "2.0.0",
+  "source_collective_commit": "ec42a8eee09ecaedb9ca9cd2b2b2a158929f0bb2",
+  "application_sources_byte_identical": true,
+  "image_id": "sha256:2da2e66b0f39530d6b8dc7baa60d9bada99fc6ec207ef4d751c1165c6a02d33a",
+  "jar_sha256": "5cdc6b0b90d12939e0a6d5a8505e27fdd1173436c28e80d96786820b02ee69c4",
+  "java": 17,
+  "spring_boot": "4.1.2",
+  "primary_database": "PostgreSQL17",
+  "sqlite_compatibility": true,
+  "tests": {
+    "distinct_passed": 78,
+    "note": "Existing validated LAB9 results reused; targeted security test-harness retry documented, not a new full campaign."
+  },
+  "image_audit": {
+    "all_layers_checked": true,
+    "layers": 12,
+    "application_secrets_found": 0,
+    "known_public_gnutls_self_test_vectors_verified_against_upstream": true
+  },
+  "reserves": [
+    "11 HPA client failures, cause not conclusively attributed",
+    "Auth/frontend collective path not tested",
+    "Isolated Gateway returns500 for negative TLS tests",
+    "Keycloak dev HTTP/H2 lab deployment; no public keys or private lab credentials embedded",
+    "Kafka best effort without transactional Outbox",
+    "LAB9 Kubernetes and security integrations are separate demonstrations; not a globally secured production deployment"
+  ]
+}
